@@ -18,13 +18,15 @@ const CONFIG = {
 
 /* ==========================================================================
    ✏️ ٢. الأعمال — ضيف أو عدّل أي مشروع من هنا
-   cat: food | product | fashion | realestate
+   cat: food | product | fashion | auto | realestate
+   fit: "contain" (اختياري) لو الصورة مش مربعة وعايز تظهر كاملة في الكارت
    ========================================================================== */
 
 const CATS = {
   food: "مطاعم وكافيهات",
   product: "منتجات وعطور",
   fashion: "أزياء",
+  auto: "سيارات",
   realestate: "عقارات",
 };
 
@@ -110,6 +112,26 @@ const PROJECTS = [
     ],
   },
   {
+    id: "pure-skin-serum",
+    cat: "product",
+    title: "PURE SKIN — Hydra Boost Serum",
+    type: "إعلان منتج / Product Ad",
+    img: "assets/img/pure-skin-serum.jpeg",
+    alt: "بوست منتج PURE SKIN Hydra Boost Serum بسعر 337.50 جنيه وحجم 30 مل",
+    desc: "بوست منتج لسيروم العناية بالبشرة Hydra Boost Serum من PURE SKIN بستايل فاتح ودافئ: حجم 30 مل، رسالة «DEEP HYDRATION»، وسعر 337.50 جنيه.",
+    points: [
+      "لوحة ألوان فاتحة ودافئة تناسب منتجات السكين كير",
+      "اسم المنتج HYDRA BOOST SERUM مع حجم 30 مل",
+      "السعر 337.50 جنيه ظاهر بشكل واضح",
+      "رسالة قصيرة سهلة التذكر: DEEP HYDRATION",
+    ],
+    palette: [
+      { name: "كريمي", hex: "#e2dcd1" },
+      { name: "بيج", hex: "#c2b9ab" },
+      { name: "زيتوني ذهبي", hex: "#897d57" },
+    ],
+  },
+  {
     id: "urban-district",
     cat: "fashion",
     title: "URBAN DISTRICT — خصومات تصل 40%",
@@ -127,6 +149,28 @@ const PROJECTS = [
       { name: "أسود", hex: "#0a0a0a" },
       { name: "ليموني", hex: "#c6f432" },
       { name: "رمادي", hex: "#9ca3af" },
+    ],
+  },
+  {
+    id: "aurex-s7",
+    cat: "auto",
+    fit: "contain",
+    title: "AUREX S7 — إطلاق سيدان فاخرة 2026",
+    type: "إعلان سيارة / Automotive Ad",
+    img: "assets/img/aurex-s7.jpeg",
+    alt: "إعلان AUREX S7 2026 لاكشري سيدان: 250 حصان، دفع رباعي، 2.0 توربو، بسعر 2,550,000 جنيه",
+    desc: "إعلان إطلاق لسيدان فاخرة 2026 من AUREX MOTORS بستايل داكن: شعار «DRIVE THE EXTRAORDINARY»، مواصفات مختصرة (250 HP / AWD / 2.0 TURBO)، سعر 2,550,000 جنيه مع توفير 250,000 جنيه، ودعوة لحجز تجربة قيادة.",
+    points: [
+      "لوحة داكنة (أسود وكحلي) بإحساس فخم يناسب فئة السيارات",
+      "المواصفات الأساسية في لمحة: 250 HP، AWD، 2.0 TURBO",
+      "السعر 2,550,000 جنيه مع إبراز توفير 250,000 جنيه",
+      "دعوة واضحة لحجز تجربة قيادة: BOOK YOUR TEST DRIVE",
+      "مقاس عمودي 4:5 مناسب لبوستات فيسبوك وإنستجرام",
+    ],
+    palette: [
+      { name: "أسود ليلي", hex: "#080c13" },
+      { name: "كحلي فحمي", hex: "#1b232a" },
+      { name: "أزرق معدني", hex: "#4d7da2" },
     ],
   },
   {
@@ -202,7 +246,7 @@ function cardHTML(p) {
 
   return `
     <article class="work-card" role="button" tabindex="0" data-cat="${p.cat}" data-id="${p.id}" aria-label="اعرض تفاصيل: ${p.title}">
-      <div class="card-media">
+      <div class="card-media${p.fit === "contain" ? " is-contain" : ""}">
         <img src="${p.img}" alt="${p.alt}" loading="lazy" width="1080" height="1080">
         <span class="badge-concept">Concept</span>
         <div class="card-view"><span>اعرض التفاصيل</span></div>
