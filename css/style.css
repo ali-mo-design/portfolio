@@ -652,6 +652,18 @@ body.no-scroll {
   transform: scale(1.05);
 }
 
+/* صور غير مربعة (زي 4:5) — تظهر كاملة من غير قص */
+.card-media.is-contain {
+  background: #05070c;
+}
+
+.card-media.is-contain img,
+.work-card:hover .card-media.is-contain img,
+.work-card:focus-visible .card-media.is-contain img {
+  object-fit: contain;
+  transform: none;
+}
+
 .badge-concept {
   position: absolute;
   top: 14px;
@@ -1554,22 +1566,27 @@ body.no-scroll {
   }
 
   .lightbox-inner {
-    grid-template-columns: 1fr;
-    grid-template-rows: auto 1fr;
+    display: flex;
+    flex-direction: column;
     max-height: 94vh;
+    overflow-x: hidden;
     overflow-y: auto;
   }
 
+  /* صورة بمساحة ثابتة فوق + التفاصيل تحتها */
   .lb-media {
+    flex: none;
+    height: 44vh;
     min-height: 0;
     max-height: 44vh;
   }
 
   .lb-media img {
     width: auto;
+    height: auto;
     max-width: 100%;
-    max-height: 44vh;
-    margin-inline: auto;
+    max-height: 100%;
+    margin: auto;
   }
 
   .lb-info {
