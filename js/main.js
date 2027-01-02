@@ -18,7 +18,7 @@ const CONFIG = {
 
 /* ==========================================================================
    ✏️ ٢. الأعمال — ضيف أو عدّل أي مشروع من هنا
-   cat: food | product | fashion | auto | realestate
+   cat: food | product | fashion | auto | realestate | travel | furniture
    fit: "contain" (اختياري) لو الصورة مش مربعة وعايز تظهر كاملة في الكارت
    ========================================================================== */
 
@@ -28,6 +28,8 @@ const CATS = {
   fashion: "أزياء",
   auto: "سيارات",
   realestate: "عقارات",
+  travel: "سفر وسياحة",
+  furniture: "أثاث وديكور",
 };
 
 const PROJECTS = [
@@ -52,6 +54,27 @@ const PROJECTS = [
     ],
   },
   {
+    id: "aura-travel",
+    cat: "travel",
+    title: "AURA TRAVEL — عرض المالديف",
+    type: "إعلان عرض سفر / Travel Offer",
+    img: "assets/img/aura-travel.jpeg",
+    alt: "بوست عرض AURA TRAVEL للمالديف: 5 أيام و4 ليالي بسعر 29,900 جنيه للفرد",
+    desc: "بوست عرض لرحلة المالديف من AURA TRAVEL بستايل فخم: «المالديف بتناديك!» مع سعر 29,900 جنيه للفرد، 5 أيام / 4 ليالي إقامة 5 نجوم، وخصم Early Booking 15%.",
+    points: [
+      "هيدلاين عربي كبير: «المالديف بتناديك!»",
+      "أرقام العرض واضحة: 5 أيام / 4 ليالي — 29,900 جنيه للفرد",
+      "بادجات Early Booking 15% OFF بتبرز العرض",
+      "شروط واضحة: الطيران غير شامل — التفاصيل في DM",
+      "دعوة للحجز قبل 30 يناير 2027: BOOK YOUR ESCAPE",
+    ],
+    palette: [
+      { name: "كحلي", hex: "#072b3c" },
+      { name: "ذهبي", hex: "#cfae70" },
+      { name: "تركواز", hex: "#478280" },
+    ],
+  },
+  {
     id: "moon-cafe",
     cat: "food",
     title: "MOON CAFE — عرض البريك المثالي",
@@ -72,6 +95,27 @@ const PROJECTS = [
     ],
   },
   {
+    id: "nordic-living",
+    cat: "furniture",
+    title: "NORDIC LIVING — عرض LUNA SOFA",
+    type: "إعلان أثاث / Furniture Ad",
+    img: "assets/img/nordic-living.jpeg",
+    alt: "بوست NORDIC LIVING لكانباية LUNA SOFA بسعر 25,600 جنيه بدل 32,000",
+    desc: "إعلان أثاث بستايل فاتح وهادي: كانباية LUNA SOFA من NORDIC LIVING بسعر 25,600 جنيه بدل 32,000 (خصم 20%)، مع توصيل مجاني في القاهرة — «راحة تليق ببيتك.»",
+    points: [
+      "ستايل مينيمال فاتح ومريح للعين",
+      "الهيدلاين العربي: «راحة تليق ببيتك.»",
+      "السعر القديم مشطوب والجديد بارز مع بادج 20% OFF",
+      "ميزة واضحة: FREE DELIVERY IN CAIRO",
+      "دعوة هادية للاكتشاف: DISCOVER MORE",
+    ],
+    palette: [
+      { name: "كريمي", hex: "#eae4d8" },
+      { name: "بيج", hex: "#c3b9ab" },
+      { name: "بني فاتح", hex: "#a6825b" },
+    ],
+  },
+  {
     id: "voltix-air-pro",
     cat: "product",
     title: "VOLTIX AIR PRO — إعلان سماعات",
@@ -89,6 +133,27 @@ const PROJECTS = [
       { name: "كحلي غامق", hex: "#0b1a2e" },
       { name: "أزرق", hex: "#2f7bf6" },
       { name: "أبيض", hex: "#e8eef7" },
+    ],
+  },
+  {
+    id: "dash-delivery",
+    cat: "food",
+    title: "DASH DELIVERY — خصم 25% على أول طلب",
+    type: "إعلان تطبيق توصيل / App Promo",
+    img: "assets/img/dash-delivery.jpeg",
+    alt: "بوست DASH DELIVERY: جوعان؟ طلبك في الطريق! خصم 25% على أول طلب بكود DASH25",
+    desc: "إعلان لتطبيق توصيل الطلبات DASH DELIVERY بستايل غامق وأصفر: «جوعان؟ طلبك في الطريق!» مع خصم 25% على أول طلب (بحد أقصى 75 جنيه) بكود DASH25، وتوصيل مجاني للطلبات فوق 350 جنيه.",
+    points: [
+      "ألوان قوية: أسود + أصفر يشدّ العين",
+      "هيدلاين عربي مباشر: «جوعان؟ طلبك في الطريق!»",
+      "بادج دائري كبير للخصم: 25% OFF",
+      "تفاصيل العرض واضحة: الكود، الحد الأقصى، والحد الأدنى للطلب",
+      "دعوة مباشرة: ORDER NOW",
+    ],
+    palette: [
+      { name: "أسود", hex: "#0f0f0e" },
+      { name: "أصفر", hex: "#fec92b" },
+      { name: "فحمي", hex: "#2d2d2d" },
     ],
   },
   {
@@ -191,6 +256,48 @@ const PROJECTS = [
       { name: "كحلي", hex: "#0e2340" },
       { name: "ذهبي", hex: "#c9a24b" },
       { name: "برتقالي", hex: "#e88a3a" },
+    ],
+  },
+  {
+    id: "veltor-x9",
+    cat: "auto",
+    title: "VELTOR X9 — إطلاق SUV فاخر 2027",
+    type: "إعلان سيارة / Automotive Ad",
+    img: "assets/img/veltor-x9.jpeg",
+    alt: "إعلان VELTOR X9 2027 لوكشري SUV: 320 حصان، دفع رباعي، 7 مقاعد، بسعر 3,850,000 جنيه",
+    desc: "إعلان إطلاق لـ SUV فاخر 2027 من VELTOR AUTOMOTIVE بستايل أسود وذهبي: «قوة تتخطى التوقعات.» مع مواصفات 320 HP / AWD / 7 مقاعد، سعر 3,850,000 جنيه مع توفير 350,000 جنيه، ودعوة لحجز تجربة قيادة.",
+    points: [
+      "ستايل أسود فاخر مع لمسات ذهبية",
+      "الهيدلاين العربي: «قوة تتخطى التوقعات.»",
+      "شريط مواصفات مرتب: LUXURY SUV | 320 HP | AWD | 7 SEATS",
+      "السعر 3,850,000 جنيه مع إبراز توفير 350,000 جنيه",
+      "دعوة واضحة: BOOK YOUR TEST DRIVE",
+    ],
+    palette: [
+      { name: "أسود", hex: "#080b0f" },
+      { name: "فحمي", hex: "#2d3035" },
+      { name: "ذهبي", hex: "#c1a46e" },
+    ],
+  },
+  {
+    id: "zr-one",
+    cat: "auto",
+    title: "ZENITH ZR ONE — رياضية كهربائية 2027",
+    type: "إعلان سيارة كهربائية / EV Ad",
+    img: "assets/img/zr-one.jpeg",
+    alt: "إعلان ZENITH MOTORS ZR ONE 2027: سيارة رياضية كهربائية بالكامل، 480 حصان، مدى 620 كم، بسعر 3,250,000 جنيه",
+    desc: "إعلان إطلاق لسيارة رياضية كهربائية بالكامل من ZENITH MOTORS بستايل مستقبلي غامق ولمسات سماوية: «المستقبل يبدأ يتحرك.» مع 480 HP، مدى 620 كم، دفع رباعي AWD، سعر 3,250,000 جنيه مع توفير 350,000 جنيه، ودعوة: DISCOVER THE FUTURE.",
+    points: [
+      "ستايل مستقبلي: أسود/كحلي مع إضاءة سماوية",
+      "الهيدلاين العربي: «المستقبل يبدأ يتحرك.»",
+      "شريط مواصفات واضح: 480 HP | 620 KM | AWD",
+      "السعر 3,250,000 جنيه مع إبراز توفير 350,000 جنيه",
+      "بادج FULLY ELECTRIC SPORTS CAR بيوضح نوع المنتج فوراً",
+    ],
+    palette: [
+      { name: "كحلي ليلي", hex: "#091018" },
+      { name: "أزرق فولاذي", hex: "#455b6b" },
+      { name: "سماوي كهربائي", hex: "#38b8f3" },
     ],
   },
 ];
@@ -465,7 +572,8 @@ function initReveal() {
         }
       });
     },
-    { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
+    // threshold 0 + هامش سفلي: العنصر يظهر أول ما يدخل الشاشة حتى لو طويل جداً (زي جريد الأعمال في الموبايل)
+    { threshold: 0, rootMargin: "0px 0px -40px 0px" }
   );
 
   els.forEach((el) => io.observe(el));
